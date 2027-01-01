@@ -1,58 +1,53 @@
-# The website of Distancebook
+# The Distancebook website
 
-English and Dutch, plain HTML with one stylesheet and one script. Nothing loads from other companies and there are no cookies.
+The site for Distancebook, in Dutch and English: plain HTML, one stylesheet and one script. There is no build step, and nothing loads from other companies. What you see in a file is what goes online.
 
-The name, the web address, the email address, the prices and the App Store number are in `site.json`, and nowhere else.
+| Dutch | English | What it is |
+| --- | --- | --- |
+| `index.html` | `en/index.html` | The home page |
+| `kilometervergoeding-berekenen.html` | `en/mileage-allowance-calculator.html` | Calculator for the mileage allowance |
+| `fiscale-uitruil-reiskosten.html` | `en/tax-free-travel-cost-exchange.html` | The tax-free exchange, with a calculator |
+| `rittenregistratie-auto-van-de-zaak.html` | `en/company-car-mileage-log.html` | What the tax office wants for a company car |
+| `rittenregistratie-excel.html` | `en/mileage-log-excel.html` | The free Excel template |
+| `hulp.html` | `en/support.html` | Help. The app links here |
+| `privacy.html` | `en/privacy.html` | The privacy policy. The app links here |
+| `voorwaarden.html` | `en/terms.html` | The terms of use. The app links here |
 
-| What | Where |
-| --- | --- |
-| Name, address, prices | `site.json` |
-| Texts | `src/pages/*.mjs`, Dutch and English together in one file |
-| Header, footer and structured data | `src/layout.mjs` |
-| The map | `src/scene.mjs` |
-| Look, with all colours at the top | `src/assets/style.css` |
-| Calendar, gauge and calculator | `src/assets/site.js` |
-| What goes online | `docs/`, made by the build |
+`assets/style.css` is the look, with all colours at the top. `assets/site.js` runs the calendar, the gauge and the calculators.
+
+## Preview
+
+```sh
+python3 -m http.server
+```
 
 ## Change something
 
+- There are no comments in the code. A better name says it.
+- Change the Dutch and the English page together. The header and footer are repeated in every page.
+- The prices are in `index.html`, `hulp.html`, `voorwaarden.html` and their English pages.
+- A new page also goes in `sitemap.xml`. Change the date there when a page changes.
+- Check titles, translations and links afterwards:
+
 ```sh
-npm link playwright
-npm run build
-npm run images
-npm run build
-npm run check
+node tools/check.mjs
 ```
 
-`npm run images` draws the share images and the favicons. It is only needed when the name, a heading or the icon changes. `python3 workbooks.py` makes the Excel files and needs `openpyxl` and LibreOffice.
-
-## The addresses the app links to
-
-These stay the same. Dutch first, then English.
-
-| Page | Dutch | English |
-| --- | --- | --- |
-| Support | `/hulp.html` | `/en/support.html` |
-| Privacy policy | `/privacy.html` | `/en/privacy.html` |
-| Terms of use | `/voorwaarden.html` | `/en/terms.html` |
-| Home | `/` | `/en/` |
-
-In App Store Connect, per language: Support URL, Privacy Policy URL and Marketing URL (home). Put the terms in the app description and on the screen where people subscribe, next to the privacy policy.
+Only when the icon or a main heading changes, with Playwright installed: `node tools/images.mjs` draws the favicons and the share images. `python3 tools/workbooks.py` makes the Excel files and needs openpyxl and LibreOffice.
 
 ## Put it online
 
-1. Set `name`, `origin` and `email` in `site.json`, put the real icon in `src/assets/icon.svg` and build.
-2. GitHub Pages: branch `main`, folder `/docs`. `docs/CNAME` follows `origin`.
-3. Point the DNS of the domain to GitHub Pages and turn on Enforce HTTPS.
-4. Add the site to Google Search Console and Bing Webmaster Tools and submit `sitemap.xml`.
+GitHub Pages serves the `main` branch from the root. `CNAME` holds the domain, and `.nojekyll` makes GitHub serve the files as they are. For another domain, replace `distancebook.paauw.dev` everywhere, including `CNAME`, `robots.txt` and `sitemap.xml`.
 
-## Before the app is released
+## When the app is in the App Store
 
-- [ ] Read the privacy policy, the support page and the home page against the app that is released
-- [ ] Check that the mailbox in `site.json` exists
-- [ ] Set `appStoreId`: every button becomes a link, and the Safari banner, the price and the download link go into the pages
-- [ ] Have the terms checked if you want certainty
+- [ ] Read the privacy policy, the help page and the home page against the app that is released
+- [ ] Turn every "Binnenkort in de App Store" and "Coming to the App Store" into a link to the app
+- [ ] Add `<meta name="apple-itunes-app" content="app-id=…">` to every page
+- [ ] Add `downloadUrl` and the prices to `MobileApplication` in the structured data
+- [ ] In App Store Connect, per language: the help page as Support URL, the privacy policy as Privacy Policy URL and the home page as Marketing URL
+- [ ] Add the site to Google Search Console and Bing Webmaster Tools and submit `sitemap.xml`
 
 ## Every year
 
-The tax amounts are in `src/pages/calculator.mjs`, `exchange.mjs`, `company-car.mjs`, `home.mjs`, `src/assets/site.js` and `workbooks.py`. Update the dates in the texts and `updated` in `site.json`.
+The tax amounts are in the calculator, exchange, company car and home pages, in `assets/site.js` and in `tools/workbooks.py`.

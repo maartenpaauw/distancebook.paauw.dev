@@ -1,9 +1,0 @@
-{
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "build": "node build.mjs",
-    "images": "node images.mjs",
-    "check": "node check.mjs"
-  }
-}
