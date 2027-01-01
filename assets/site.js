@@ -7,9 +7,12 @@ const taxFreeRate = 0.25;
 
 const matchFooterBelowPage = () => {
   const footer = document.querySelector('footer');
+  const under = document.createElement('div');
+  under.className = 'under';
+  document.body.append(under);
   new IntersectionObserver(([entry]) => {
     document.documentElement.classList.toggle('arrived', entry.isIntersecting && scrollY > 0);
-  }).observe(footer);
+  }, { rootMargin: '0px 0px -30px' }).observe(footer);
 };
 
 const startTrip = () => {
