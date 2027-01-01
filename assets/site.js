@@ -6,7 +6,7 @@ const euro = value => (language === 'nl' ? '€ ' : '€') + number(value, 2);
 const taxFreeRate = 0.25;
 
 const matchFooterBelowPage = () => {
-  const footer = document.querySelector('.end');
+  const footer = document.querySelector('footer');
   new IntersectionObserver(([entry]) => {
     document.documentElement.classList.toggle('arrived', entry.isIntersecting && scrollY > 0);
   }).observe(footer);
