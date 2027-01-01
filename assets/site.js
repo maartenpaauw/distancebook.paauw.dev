@@ -5,6 +5,13 @@ const number = (value, digits = 0) => new Intl.NumberFormat(locale, { minimumFra
 const euro = value => (language === 'nl' ? '€ ' : '€') + number(value, 2);
 const taxFreeRate = 0.25;
 
+const matchFooterBelowPage = () => {
+  const footer = document.querySelector('.end');
+  new IntersectionObserver(([entry]) => {
+    document.documentElement.classList.toggle('arrived', entry.isIntersecting && scrollY > 0);
+  }).observe(footer);
+};
+
 const startTrip = () => {
   const chip = document.querySelector('.chip');
   if (!chip) return;
@@ -104,4 +111,5 @@ const startCalculator = form => {
 document.querySelectorAll('[data-month]').forEach(startMonth);
 document.querySelectorAll('[data-gauge]').forEach(startGauge);
 document.querySelectorAll('[data-calc]').forEach(startCalculator);
+matchFooterBelowPage();
 if (!still) startTrip();
