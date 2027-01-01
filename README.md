@@ -25,6 +25,7 @@ python3 -m http.server
 
 - There are no comments in the code. A better name says it.
 - Change the Dutch and the English page together. The header and footer are repeated in every page.
+- The bar of Safari takes the colour of `body`. `--top` in `assets/style.css` sets it per kind of page and has to match the area at the top. Older versions of Safari read `theme-color` in the page.
 - The prices are in `index.html`, `hulp.html`, `voorwaarden.html` and their English pages.
 - A new page also goes in `sitemap.xml`. Change the date there when a page changes.
 - Check titles, translations and links afterwards:

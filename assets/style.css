@@ -13,6 +13,7 @@
   --tint: #e2e9fc;
   --on-night: #9db6ff;
   --page: light-dark(#ffffff, #101318);
+  --top: var(--page);
   --surface: light-dark(#ffffff, #1e232b);
   --soft: light-dark(#f4f4f2, #1a1e25);
   --ink: light-dark(#171b24, #f1f3f5);
@@ -25,13 +26,16 @@
   --street: light-dark(#ffffff, #3f4854);
 }
 
+:root:has(.inner) { --top: var(--brand-dark); }
+:root:has(.lost) { --top: var(--brand); }
+
 * { box-sizing: border-box; min-width: 0; }
 
-html { background: var(--night); -webkit-text-size-adjust: 100%; }
+html { background: var(--top); -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
-  background: var(--page);
+  background: var(--top);
   color: var(--ink);
   font: 400 1.125rem/1.55 Overpass, system-ui, sans-serif;
   overflow-x: clip;
@@ -68,8 +72,11 @@ svg { display: block; }
 }
 a.store:hover, .button:hover { background: var(--brand-dark); }
 
-.top { background: var(--page); }
-.inner .top { background: var(--brand-dark); color: #fff; }
+main { background: var(--page); }
+.arrived { background: var(--night); }
+
+.top { background: var(--top); }
+.inner .top { background: var(--top); color: #fff; }
 .top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .2rem 2rem; padding-block: 1rem; }
 .brand { display: flex; align-items: center; gap: .7rem; min-height: 44px; font-size: 1.45rem; font-weight: 850; letter-spacing: -.02em; text-decoration: none; }
 .top nav { display: flex; flex-wrap: wrap; gap: 0 1.6rem; }
@@ -207,7 +214,7 @@ details p { padding-bottom: 1.3rem; max-width: 40rem; }
 .chip .track { flex-basis: 100%; }
 .chip.on { translate: -50% 0; }
 
-.sign-head { background: var(--brand-dark); color: #fff; }
+.sign-head { background: var(--top); color: #fff; }
 .sign-head .wrap { padding-block: clamp(1rem, 3vw, 2.5rem) clamp(2.5rem, 6vw, 4.5rem); }
 .sign { display: grid; gap: 1rem; }
 .sign h1 { font-size: clamp(2.2rem, 5.4vw, 4.2rem); overflow-wrap: break-word; hyphens: auto; }
@@ -269,8 +276,8 @@ th { border-bottom: 3px solid var(--ink); }
 .end nav a { display: flex; align-items: center; min-height: 44px; }
 .end p { margin-top: 2rem; }
 
-.lost { display: grid; place-items: center; min-height: 100vh; background: var(--brand); color: #fff; text-align: center; }
-.lost main { display: grid; gap: 2rem; padding: 1.25rem; }
+.lost { display: grid; place-items: center; min-height: 100vh; color: #fff; text-align: center; }
+.lost main { display: grid; background: none; gap: 2rem; padding: 1.25rem; }
 .lost main > p { display: flex; justify-content: center; gap: 2rem; }
 
 @media (max-width: 60rem) {
