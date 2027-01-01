@@ -1,0 +1,14 @@
+{
+  "name": "Distancebook",
+  "origin": "https://distancebook.paauw.dev",
+  "email": "distancebook@paauw.dev",
+  "publisher": "Paauw.dev",
+  "maker": "Maarten",
+  "copyright": "Maarten Paauw",
+  "story": true,
+  "appStoreId": "",
+  "minimumIOS": "26",
+  "yearPrice": 19.99,
+  "monthPrice": 2.49,
+  "updated": "2027-01-01"
+}

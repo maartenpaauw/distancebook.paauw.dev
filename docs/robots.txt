@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://distancebook.paauw.dev/sitemap.xml
