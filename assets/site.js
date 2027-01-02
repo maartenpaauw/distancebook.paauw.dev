@@ -21,16 +21,23 @@ const startTrip = () => {
   const hero = document.querySelector('.hero');
   const arrival = document.querySelector('.arrive');
   const counters = document.querySelectorAll('[data-km]');
+  const wheels = [...document.querySelectorAll('.odometer span')].map(cell => {
+    const wheel = document.createElement('i');
+    wheel.textContent = [...'0123456789'].join('\n');
+    cell.replaceChildren(wheel);
+    return wheel;
+  });
   let scheduled = false;
   const drive = () => {
     scheduled = false;
     const end = arrival.offsetTop - innerHeight * 0.4;
     const progress = Math.min(1, Math.max(0, scrollY / end));
     const distance = number(4.2 + progress * 65.9, 1);
+    const digits = distance.replace(/\D/g, '').padStart(wheels.length, '0');
+    wheels.forEach((wheel, index) => wheel.style.setProperty('--digit', digits[index]));
     counters.forEach(counter => { counter.textContent = distance; });
     document.body.style.setProperty('--trip', progress);
     chip.classList.toggle('on', scrollY > hero.offsetHeight * 0.7 && progress < 1);
-    arrival.classList.toggle('there', progress === 1);
   };
   addEventListener('scroll', () => {
     if (scheduled) return;
@@ -38,7 +45,6 @@ const startTrip = () => {
     requestAnimationFrame(drive);
   }, { passive: true });
   addEventListener('resize', drive);
-  document.documentElement.classList.add('driving');
   drive();
 };
 
